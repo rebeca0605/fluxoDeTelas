@@ -17,9 +17,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun MenuScreen() {
+fun MenuScreen(navController: NavController) {
     Box(
         modifier = Modifier.fillMaxSize()
         .background(Color(0xFF73BCFF))
@@ -37,7 +38,7 @@ fun MenuScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Button(onClick = {TODO()},
+            Button(onClick = { navController.navigate("perfil/Maria/22") },
                 colors = ButtonDefaults.buttonColors(
                     Color.White
                 ), modifier = Modifier.fillMaxWidth()
@@ -51,7 +52,7 @@ fun MenuScreen() {
             }
 
             Button(
-                onClick = { TODO() },
+                onClick = { navController.navigate("pedidos?numeroPedido=1234") },
                 colors = ButtonDefaults.buttonColors(
                     Color.White
                 ),
@@ -66,7 +67,7 @@ fun MenuScreen() {
             }
 
             Button(
-                onClick = { TODO() },
+                onClick = { navController.navigate("login") },
                 colors = ButtonDefaults.buttonColors(
                     Color.White
                 ),
